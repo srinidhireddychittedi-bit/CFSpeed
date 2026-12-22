@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* ================================================================
+   CFSpeed v2 — Design System
+   Principles:
+   1. Consistency over creativity
+   2. Data over decoration
+   3. Strict CSS custom property tokens
+   ================================================================ */
+
+:root {
+  /* Background layers */
+  --bg: #0b0d10;
+  --surface: #12151c;
+  --border: #1e2230;
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #9aa0aa;
+
+  /* Semantic colors */
+  --accent: #ff3b3b;
+  --success: #2ecc71;
+  --warning: #f39c12;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Tailwind custom color aliases */
+  --color-cf-bg: var(--bg);
+  --color-cf-surface: var(--surface);
+  --color-cf-border: var(--border);
+  --color-cf-accent: var(--accent);
+  --color-cf-success: var(--success);
+  --color-cf-warning: var(--warning);
+}
+
+/* ── Base ──────────────────────────────────────────────────────── */
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ── Focus ─────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2f40;
+}
+
+/* Hide scrollbar but keep scrolling (mobile nav strips) */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Utilities ─────────────────────────────────────────────────── */
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skeleton loading shimmer */
+.skeleton {
+  animation: shimmer 1.5s infinite linear;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Minimum tap target for mobile (44×44px) */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
